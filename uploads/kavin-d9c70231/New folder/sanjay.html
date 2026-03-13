@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hover E-Commerce</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f5f7fb;
+      color: #222;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 6%;
+      background: #111827;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #facc15;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #facc15;
+    }
+
+    .cart-box {
+      background: #facc15;
+      color: #111827;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-weight: bold;
+    }
+
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 50px 6%;
+      background: linear-gradient(135deg, #111827, #1f2937, #374151);
+      color: white;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .hero-text h1 {
+      font-size: 48px;
+      margin-bottom: 15px;
+      line-height: 1.2;
+    }
+
+    .hero-text p {
+      font-size: 18px;
+      margin-bottom: 25px;
+      color: #d1d5db;
+    }
+
+    .hero-text button {
+      padding: 14px 26px;
+      border: none;
+      background: #facc15;
+      color: #111827;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .hero-text button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(250, 204, 21, 0.4);
+    }
+
+    .hero-image {
+      flex: 1;
+      min-width: 280px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-image img {
+      width: 100%;
+      max-width: 450px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .section-title {
+      text-align: center;
+      margin: 50px 0 20px;
+      font-size: 34px;
+      color: #111827;
+    }
+
+    .search-box {
+      width: 90%;
+      max-width: 500px;
+      margin: 0 auto 30px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid #d1d5db;
+      outline: none;
+      border-radius: 12px;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .search-box input:focus {
+      border-color: #111827;
+      box-shadow: 0 0 10px rgba(17, 24, 39, 0.15);
+    }
+
+    .products {
+      padding: 10px 6% 60px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      transition: 0.35s ease;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: 0.4s;
+    }
+
+    .card:hover img {
+      transform: scale(1.08);
+    }
+
+    .tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #ef4444;
+      color: white;
+      padding: 6px 10px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .card-content {
+      padding: 18px;
+    }
+
+    .card-content h3 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .card-content p {
+      color: #6b7280;
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+
+    .price {
+      font-size: 22px;
+      font-weight: bold;
+      color: #111827;
+      margin-bottom: 15px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      cursor: pointer;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .cart-btn {
+      background: #111827;
+      color: white;
+    }
+
+    .cart-btn:hover {
+      background: #000;
+      transform: translateY(-3px);
+    }
+
+    .buy-btn {
+      background: #facc15;
+      color: #111827;
+    }
+
+    .buy-btn:hover {
+      background: #eab308;
+      transform: translateY(-3px);
+    }
+
+    .footer {
+      background: #111827;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero {
+        text-align: center;
+        padding-top: 30px;
+      }
+
+      .hero-text h1 {
+        font-size: 34px;
+      }
+
+      .hero-text p {
+        font-size: 16px;
+      }
+
+      .btn-group {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">ShopZone</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#products-section">Products</a></li>
+      <li><a href="#footer">Contact</a></li>
+      <li class="cart-box">Cart: <span id="cart-count">0</span></li>
+    </ul>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <h1>Modern Hover Style E-Commerce Website</h1>
+      <p>Explore stylish products with beautiful hover effects and responsive design.</p>
+      <button onclick="scrollToProducts()">Shop Now</button>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80" alt="Shopping Banner">
+    </div>
+  </section>
+
+  <h2 class="section-title" id="products-section">Our Products</h2>
+
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search products..." onkeyup="searchProducts()" />
+  </div>
+
+  <section class="products" id="product-list">
+    <div class="card">
+      <span class="tag">Sale</span>
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80" alt="Shoes">
+      <div class="card-content">
+        <h3>Nike Shoes</h3>
+        <p>Comfortable and stylish running shoes.</p>
+        <div class="price">₹1999</div>
+        <div class="btn-group">
+          <button class="btn cart-btn" onclick="addToCart('Nike Shoes')">Add to Cart</button>
+          <button class="btn buy-btn" onclick="buyNow('Nike Shoes')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="tag">New</span>
+      <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=80" alt="Phone">
+      <div class="card-content">
+        <h3>Smart Phone</h3>
+        <p>High performance phone with great camera.</p>
+        <div class="price">₹14999</div>
+        <div class="btn-group">
+          <button class="btn cart-btn" onclick="addToCart('Smart Phone')">Add to Cart</button>
+          <button class="btn buy-btn" onclick="buyNow('Smart Phone')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="tag">Hot</span>
+      <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80" alt="Headphone">
+      <div class="card-content">
+        <h3>Headphones</h3>
+        <p>Premium sound quality and comfortable fit.</p>
+        <div class="price">₹2499</div>
+        <div class="btn-group">
+          <button class="btn cart-btn" onclick="addToCart('Headphones')">Add to Cart</button>
+          <button class="btn buy-btn" onclick="buyNow('Headphones')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="tag">Trending</span>
+      <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=900&q=80" alt="Watch">
+      <div class="card-content">
+        <h3>Smart Watch</h3>
+        <p>Track fitness, calls, and notifications easily.</p>
+        <div class="price">₹3999</div>
+        <div class="btn-group">
+          <button class="btn cart-btn" onclick="addToCart('Smart Watch')">Add to Cart</button>
+          <button class="btn buy-btn" onclick="buyNow('Smart Watch')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="tag">Best</span>
+      <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80" alt="Bag">
+      <div class="card-content">
+        <h3>Travel Bag</h3>
+        <p>Durable bag for office and travel needs.</p>
+        <div class="price">₹1299</div>
+        <div class="btn-group">
+          <button class="btn cart-btn" onclick="addToCart('Travel Bag')">Add to Cart</button>
+          <button class="btn buy-btn" onclick="buyNow('Travel Bag')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="tag">Offer</span>
+      <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=900&q=80" alt="Tshirt">
+      <div class="card-content">
+        <h3>Casual T-Shirt</h3>
+        <p>Soft cotton t-shirt with modern fit.</p>
+        <div class="price">₹699</div>
+        <div class="btn-group">
+          <button class="btn cart-btn" onclick="addToCart('Casual T-Shirt')">Add to Cart</button>
+          <button class="btn buy-btn" onclick="buyNow('Casual T-Shirt')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" id="footer">
+    <p>© 2026 ShopZone | Responsive E-Commerce Website</p>
+  </footer>
+
+  <script>
+    let cartCount = 0;
+
+    function addToCart(productName) {
+      cartCount++;
+      document.getElementById("cart-count").textContent = cartCount;
+      alert(productName + " added to cart!");
+    }
+
+    function buyNow(productName) {
+      alert("Proceeding to buy: " + productName);
+    }
+
+    function scrollToProducts() {
+      document.getElementById("products-section").scrollIntoView({
+        behavior: "smooth"
+      });
+    }
+
+    function searchProducts() {
+      const input = document.getElementById("searchInput").value.toLowerCase();
+      const cards = document.querySelectorAll(".card");
+
+      cards.forEach(card => {
+        const title = card.querySelector("h3").textContent.toLowerCase();
+        if (title.includes(input)) {
+          card.style.display = "block";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
